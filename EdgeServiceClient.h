@@ -8,7 +8,7 @@
 
 /**
  * @brief Client for sending telemetry data to SafeCar Edge Service
- * 
+ *
  * Handles WiFi connection and HTTP POST requests to the Edge Service.
  * Supports both Wokwi simulation and real hardware deployment.
  */
@@ -18,23 +18,21 @@ private:
     // WOKWI (Active - for simulation testing)
     //const char* wifiSsid = "Wokwi-GUEST";
     //const char* wifiPassword = "";
-    
+
     // REAL HARDWARE (Commented - uncomment for real ESP32)
     const char* wifiSsid = "Iphone Sharvel";
     const char* wifiPassword = "larry2798";
 
     // Edge Service Configuration
     // WOKWI (Active - replace with your computer's local IP)
-    // To find your IP: 
+    // To find your IP:
     //   - Windows: ipconfig
     //   - Mac/Linux: ifconfig or ip addr
     //String edgeServiceUrl = "https://truculently-prodivorce-dia.ngrok-free.dev/api/v1/telemetry/data-records";
-    
-    // REAL HARDWARE (Commented - use this for real ESP32 on same network)
-    String edgeServiceUrl = "https://truculently-prodivorce-dia.ngrok-free.dev/api/v1/telemetry/data-records";
 
-    // Device Authentication (same for both Wokwi and real)
-    const char* deviceId = "safecar-001";
+    // REAL HARDWARE (Commented - use this for real ESP32 on same network)
+    String edgeServiceUrl = "https://169d7dabad21.ngrok-free.app/api/v1/telemetry/data-records";
+
     const char* apiKey = "test-api-key-12345";
 
     // Cached MAC address for telemetry
@@ -44,13 +42,13 @@ private:
 
 public:
     EdgeServiceClient();
-    
+
     /**
      * @brief Connect to WiFi network
      * @return true if connected successfully
      */
     bool connectWiFi();
-    
+
     /**
      * @brief Send telemetry data from CABINA sensors to Edge Service
      * @param temperature Cabin temperature in Celsius (DHT11)
@@ -60,9 +58,9 @@ public:
      * @param longitude GPS longitude (NEO6M)
      * @return true if data sent successfully
      */
-    bool sendTelemetry(float temperature, float humidity, int gasValue, 
+    bool sendTelemetry(float temperature, float humidity, int gasValue,
                       double latitude, double longitude);
-    
+
     /**
      * @brief Check if WiFi is connected
      * @return true if connected

@@ -92,7 +92,6 @@ bool EdgeServiceClient::sendTelemetry(float temperature, float humidity,
     
     // Set headers
     httpClient.addHeader("Content-Type", "application/json");
-    httpClient.addHeader("X-Device-Id", deviceId);
     httpClient.addHeader("X-API-Key", apiKey);
     httpClient.addHeader("X-Device-Mac", macAddress);
     
