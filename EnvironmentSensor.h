@@ -18,5 +18,5 @@ public:
     float getHumidity() const;
 };
 
-#endif // ENVIRONMENT_SENSOR_H
+#endif
 

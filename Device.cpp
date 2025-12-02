@@ -1,5 +1,5 @@
 /**
-* @file Device.cpp
+ * @file Device.cpp
  * @brief Implements the Device interface for the ModestIoT library.
  *
  * Placeholder for the abstract Device class in the ModestIoT (C++ Edition) Arduino library.
@@ -10,7 +10,7 @@
  * @version 0.1
  */
 
-/*
+/**
  * This file is part of the ModestIoT Arduino library (C++ Edition).
  * Copyright (c) 2025 Angel Velasquez
  *
@@ -24,5 +24,4 @@
 
 #include "Device.h"
 
-// No implementation needed for abstract class
-
+/// No implementation needed for this abstract class.

@@ -11,7 +11,7 @@
  * @version 0.1
  */
 
-/*
+/**
  * This file is part of the Modest IoT Nano-framework (C++ Edition).
  * Copyright (c) 2025 Angel Velasquez
  *
@@ -47,7 +47,8 @@ void Led::handle(Command command) {
         state = false;
         digitalWrite(pin, state);
     }
-    Actuator::handle(command); // Propagate to handler if set
+    /// Propagate to handler if one is registered.
+    Actuator::handle(command);
 }
 
 bool Led::getState() const {

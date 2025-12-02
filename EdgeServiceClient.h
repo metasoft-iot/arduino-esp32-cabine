@@ -14,28 +14,23 @@
  */
 class EdgeServiceClient {
 private:
-    // WiFi Configuration
-    // WOKWI (Active - for simulation testing)
-    //const char* wifiSsid = "Wokwi-GUEST";
-    //const char* wifiPassword = "";
-
-    // REAL HARDWARE (Commented - uncomment for real ESP32)
+    /**
+     * @brief WiFi credentials for the active deployment target.
+     * @note Replace with Wokwi credentials when running simulations.
+     */
     const char* wifiSsid = "Iphone Sharvel";
     const char* wifiPassword = "larry2798";
 
-    // Edge Service Configuration
-    // WOKWI (Active - replace with your computer's local IP)
-    // To find your IP:
-    //   - Windows: ipconfig
-    //   - Mac/Linux: ifconfig or ip addr
-    //String edgeServiceUrl = "https://truculently-prodivorce-dia.ngrok-free.dev/api/v1/telemetry/data-records";
+    /**
+     * @brief Endpoint for sending telemetry to the Edge Service.
+     * @note Update this URL when targeting a local Wokwi simulation endpoint.
+     */
+    String edgeServiceUrl = "https://edge.joyeria-sharvel.com/api/v1/telemetry/data-records";
 
-    // REAL HARDWARE (Commented - use this for real ESP32 on same network)
-    String edgeServiceUrl = "https://169d7dabad21.ngrok-free.app/api/v1/telemetry/data-records";
+    /// @brief API key used to authenticate telemetry requests.
+    const char* apiKey = "share_api_key";
 
-    const char* apiKey = "test-api-key-12345";
-
-    // Cached MAC address for telemetry
+    /// @brief Cached MAC address for telemetry payloads.
     String macAddress;
 
     HTTPClient httpClient;
@@ -68,4 +63,4 @@ public:
     bool isConnected();
 };
 
-#endif // EDGE_SERVICE_CLIENT_H
+#endif

@@ -15,5 +15,5 @@ public:
     void showGps(String gpsLoc);
 };
 
-#endif // DISPLAY_SERVICE_H
+#endif
 

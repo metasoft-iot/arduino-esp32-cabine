@@ -16,11 +16,12 @@ void DisplayService::begin(int sda, int scl) {
 }
 
 void DisplayService::showStatus(float temp, float hum, String gasStatus, String gpsLoc) {
-    // Cycle 1: Temp & Hum
+    /// First cycle displays temperature and humidity.
     lcd.setCursor(0, 0);
     lcd.print("T:" + String(temp, 1) + "C H:" + String(hum, 0) + "%");
     lcd.setCursor(0, 1);
-    lcd.print("Gas: " + gasStatus + "    "); // Padding to clear line
+    /// Padding spaces ensure the line is cleared.
+    lcd.print("Gas: " + gasStatus + "    ");
 }
 
 void DisplayService::showGps(String gpsLoc) {
@@ -28,6 +29,7 @@ void DisplayService::showGps(String gpsLoc) {
     lcd.setCursor(0, 0);
     lcd.print("GPS Location:");
     lcd.setCursor(0, 1);
-    lcd.print(gpsLoc.substring(0, 16)); // Ensure it fits
+    /// Truncate to fit the LCD width.
+    lcd.print(gpsLoc.substring(0, 16));
 }
 

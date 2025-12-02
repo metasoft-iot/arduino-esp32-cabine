@@ -1,5 +1,5 @@
 /**
-* @file Sensor.cpp
+ * @file Sensor.cpp
  * @brief Implements the Sensor base class.
  *
  * Provides core functionality for sensors in the Modest IoT Nano-framework, including event
@@ -11,7 +11,7 @@
  * @version 0.1
  */
 
-/*
+/**
  * This file is part of the Modest IoT Nano-framework (C++ Edition).
  * Copyright (c) 2025 Angel Velasquez
  *

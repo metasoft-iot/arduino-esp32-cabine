@@ -21,5 +21,5 @@ public:
     double getLongitude();
 };
 
-#endif // GPS_SERVICE_H
+#endif
 

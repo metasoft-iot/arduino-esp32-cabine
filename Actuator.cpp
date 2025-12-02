@@ -1,5 +1,5 @@
 /**
-* @file Actuator.cpp
+ * @file Actuator.cpp
  * @brief Implements the Actuator base class.
  *
  * Provides core functionality for actuators in the Modest IoT Nano-framework, including command
@@ -11,7 +11,7 @@
  * @version 0.1
  */
 
-/*
+/**
  * This file is part of the Modest IoT Nano-framework (C++ Edition).
  * Copyright (c) 2025 Angel Velasquez
  *

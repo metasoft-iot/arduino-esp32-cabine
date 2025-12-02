@@ -20,10 +20,10 @@ void SmartCabineDevice::setup() {
     gpsService.begin();
     display.begin(LCD_SDA, LCD_SCL);
     
-    // LED initialized in constructor
+    /// LED initialized in constructor.
     led.setState(false);
 
-    // Connect to WiFi and Edge Service
+    /// Connect to WiFi and Edge Service.
     Serial.println("\n=== Connecting to Edge Service ===");
     if (edgeClient.connectWiFi()) {
         Serial.println("Ready to send telemetry data!");
@@ -36,20 +36,20 @@ void SmartCabineDevice::setup() {
 }
 
 void SmartCabineDevice::update() {
-    // 1. Update Sensors
+    /// Step 1: update sensors.
     dhtSensor.read();
     mq2Sensor.read();
-    gpsService.update(); // Call frequently for serial buffer
+    /// Call frequently to keep the GPS serial buffer ready.
+    gpsService.update();
 
-    // 2. Logic: Check gas levels
-    // Logic > 1000 means gas detected
+    /// Step 2: check gas levels; values above 1000 indicate gas detection.
     if (mq2Sensor.getValue() > 1000) {
         on(Event(EVENT_GAS_DETECTED));
     } else {
         on(Event(EVENT_AIR_CLEAN));
     }
 
-    // 3. Send Telemetry to Edge Service (Every 10 seconds)
+    /// Step 3: send telemetry to the Edge Service every 10 seconds.
     if (millis() - lastSend > SEND_INTERVAL) {
         lastSend = millis();
         
@@ -67,7 +67,7 @@ void SmartCabineDevice::update() {
         Serial.println("========================================\n");
     }
 
-    // 4. Display Update (Every 2 seconds)
+    /// Step 4: refresh display every two seconds.
     if (millis() - lastUpdate > 2000) {
         lastUpdate = millis();
         

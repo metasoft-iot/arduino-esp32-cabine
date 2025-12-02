@@ -14,7 +14,7 @@
  * @version 0.1
  */
 
-/*
+/**
  * This file is part of the Modest IoT Nano-framework (C++ Edition).
  * Copyright (c) 2025 Angel Velasquez
  *
@@ -67,5 +67,5 @@ public:
     void setState(bool newState);
 };
 
-#endif // LED_H
+#endif
 

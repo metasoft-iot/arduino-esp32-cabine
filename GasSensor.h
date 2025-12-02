@@ -16,5 +16,5 @@ public:
     String getStatus() const;
 };
 
-#endif // GAS_SENSOR_H
+#endif
 

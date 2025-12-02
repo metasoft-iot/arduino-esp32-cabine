@@ -7,7 +7,7 @@
 #include "Led.h"
 #include "GpsService.h"
 #include "DisplayService.h"
-#include "EdgeServiceClient.h"  // HTTP client for Edge Service
+#include "EdgeServiceClient.h"
 
 class SmartCabineDevice : public Device {
 private:
@@ -16,47 +16,44 @@ private:
     Led led;
     GpsService gpsService;
     DisplayService display;
-    EdgeServiceClient edgeClient;  // Edge service client
+    EdgeServiceClient edgeClient;  ///< Edge service client for telemetry.
     
     unsigned long lastUpdate;
-    unsigned long lastSend;        // Timestamp for telemetry sending
+    unsigned long lastSend;        ///< Timestamp for telemetry sending.
     bool showGpsPage;
 
 public:
-    // Constants for pins
-    static const int DHT_PIN = 5;
-    static const int DHT_TYPE = DHT11;
-    static const int MQ2_PIN = 23;
-    static const int LED_PIN = 4;
-    static const int GPS_RX_PIN = 16;
-    static const int GPS_TX_PIN = 17;
-    static const int LCD_ADDR = 0x27;
-    static const int LCD_COLS = 16;
-    static const int LCD_ROWS = 2;
-    static const int LCD_SDA=21;
-    static const int LCD_SCL=22;
+    static const int DHT_PIN = 5;            ///< GPIO pin for the DHT sensor.
+    static const int DHT_TYPE = DHT11;       ///< DHT sensor type.
+    static const int MQ2_PIN = 23;           ///< GPIO pin for the MQ2 sensor.
+    static const int LED_PIN = 4;            ///< GPIO pin for the onboard LED.
+    static const int GPS_RX_PIN = 16;        ///< GPS RX pin.
+    static const int GPS_TX_PIN = 17;        ///< GPS TX pin.
+    static const int LCD_ADDR = 0x27;        ///< I2C address for the LCD.
+    static const int LCD_COLS = 16;          ///< Number of LCD columns.
+    static const int LCD_ROWS = 2;           ///< Number of LCD rows.
+    static const int LCD_SDA = 21;           ///< SDA pin for LCD I2C bus.
+    static const int LCD_SCL = 22;           ///< SCL pin for LCD I2C bus.
 
-    // Event IDs
-    static const int EVENT_GAS_DETECTED = 20;
-    static const int EVENT_AIR_CLEAN = 21;
+    static const int EVENT_GAS_DETECTED = 20; ///< Event ID for gas detection.
+    static const int EVENT_AIR_CLEAN = 21;    ///< Event ID for clean air.
 
-    // Telemetry Sending Interval
-    static const unsigned long SEND_INTERVAL = 10000;  // Send every 10 seconds
+    static const unsigned long SEND_INTERVAL = 10000;  ///< Telemetry send interval in milliseconds.
 
     SmartCabineDevice();
 
+    /// Initialize sensors, peripherals, and connectivity.
     void setup();
-    void update(); // Main loop logic
+    /// Main loop logic for reading sensors, acting, and sending telemetry.
+    void update();
 
-    // Device interface implementation
     void on(Event event) override;
     void handle(Command command) override;
 
-    // Accessors
     EnvironmentSensor& getEnvironmentSensor();
     GasSensor& getGasSensor();
     Led& getLed();
 };
 
-#endif // SMART_CABINE_DEVICE_H
+#endif
 

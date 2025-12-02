@@ -12,12 +12,14 @@ private:
 public:
     CurrentSensor(int pin, EventHandler* eventHandler = nullptr);
     void begin();
-    void read(); // Reads DC or default read
-    int readSampled(); // Wrapper for mA_AC_sampling
+    /// Reads direct current or default sensor value.
+    void read();
+    /// Wrapper for alternating current sampling in milliamps.
+    int readSampled();
     float getCurrentDC() const;
     int getFormFactor();
     void printCalibration();
 };
 
-#endif // __CURRENT_SENSOR_H__
+#endif
 

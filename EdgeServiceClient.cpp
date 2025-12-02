@@ -1,7 +1,9 @@
 #include "EdgeServiceClient.h"
 
+/**
+ * @brief Default constructor for EdgeServiceClient.
+ */
 EdgeServiceClient::EdgeServiceClient() {
-    // Constructor - nothing to initialize
 }
 
 bool EdgeServiceClient::connectWiFi() {
@@ -23,7 +25,8 @@ bool EdgeServiceClient::connectWiFi() {
         Serial.println("\n✓ WiFi Connected!");
         Serial.print("IP Address: ");
         Serial.println(WiFi.localIP());
-        macAddress = WiFi.macAddress(); // cache for telemetry payloads
+        /// Cache MAC address for telemetry payloads.
+        macAddress = WiFi.macAddress();
         Serial.print("MAC Address: ");
         Serial.println(macAddress);
         return true;
@@ -48,36 +51,31 @@ bool EdgeServiceClient::sendTelemetry(float temperature, float humidity,
         macAddress = WiFi.macAddress();
     }
 
-    // Create JSON payload
+    /// Create JSON payload.
     JsonDocument doc;
     doc["sensor_location"] = "CABINA";
     doc["device_mac"] = macAddress;
     doc["cabin_temperature_celsius"] = temperature;
     doc["cabin_humidity_percent"] = humidity;
     
-    // MQ2 Gas Sensor mapping
-    // Value > 1000 indicates gas detection
+    /// MQ2 gas sensor mapping; values above 1000 indicate gas detection.
     if (gasValue > 1000) {
-        doc["gas_type"] = "methane";  // Default to methane for detection
+        /// Default to methane for detection.
+        doc["gas_type"] = "methane";
         doc["gas_concentration_ppm"] = (float)gasValue;
     } else {
-        // Low background levels
+        /// Background level mapping for sub-threshold values.
         doc["gas_type"] = "methane";
         doc["gas_concentration_ppm"] = (float)gasValue;
     }
     
-    // GPS Location
-    // If GPS has no fix, latitude/longitude will be 0.0
-    // Edge service will handle this gracefully
+    /// GPS location defaults to 0.0 when no fix is available; server handles this gracefully.
     doc["latitude"] = latitude;
     doc["longitude"] = longitude;
     
-    // Timestamp (ISO 8601 format approximation)
-    // Note: ESP32 doesn't have RTC, so we can't get real time without NTP
-    // Edge service will use server time if timestamp is missing
-    // For now, we'll omit timestamp and let server handle it
+    /// Timestamp omitted because ESP32 lacks RTC without NTP; server time is used instead.
     
-    // Serialize JSON to string
+    /// Serialize JSON to string.
     String jsonPayload;
     serializeJson(doc, jsonPayload);
     
@@ -87,25 +85,25 @@ bool EdgeServiceClient::sendTelemetry(float temperature, float humidity,
     Serial.print("Payload: ");
     Serial.println(jsonPayload);
     
-    // Start HTTP connection
+    /// Start HTTP connection.
     httpClient.begin(edgeServiceUrl);
     
-    // Set headers
+    /// Set request headers.
     httpClient.addHeader("Content-Type", "application/json");
     httpClient.addHeader("X-API-Key", apiKey);
     httpClient.addHeader("X-Device-Mac", macAddress);
     
-    // Send POST request
+    /// Send POST request.
     int httpResponseCode = httpClient.POST(jsonPayload);
     
-    // Check response (accept both 200 OK and 201 Created)
+    /// Accept both 200 OK and 201 Created responses.
     if (httpResponseCode == 200 || httpResponseCode == 201) {
         String response = httpClient.getString();
         Serial.println("✓ Telemetry sent successfully!");
         Serial.print("Response: ");
         Serial.println(response);
         
-        // Parse response to show details (only works with Edge Service, not Beeceptor)
+        /// Parse response to show details (works with Edge Service responses).
         JsonDocument responseDoc;
         DeserializationError error = deserializeJson(responseDoc, response);
         
